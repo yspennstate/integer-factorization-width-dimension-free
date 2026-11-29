@@ -1,0 +1,5 @@
+neg control 2x2 kappa=6.273 feasible(m=1)=False
+neg control 6x6 kappa=6.273 feasible(m=1)=False
+d=6 kappa=5 m=1: 0 of 40 infeasible (Tropp's bound needs m>=4)
+d=7 kappa=5 m=1: 0 of 40 infeasible (Tropp's bound needs m>=4)
+d=8 kappa=5 m=1: 0 of 15 infeasible (Tropp's bound needs m>=4)

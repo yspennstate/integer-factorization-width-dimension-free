@@ -270,6 +270,16 @@ Corollary~\ref{cor:cutoff} and Tropp's example give
 \[
 4m^2+1\ \le\ \kappa_d(m)\ \le\ 4m^2+2\qquad(d\ge2).
 \]
+The upper bound uses $A_b$ with a real number $b$ slightly larger than $2m$. The eigenvalues of $A_b$ are $1$ and
+$b^2+2$, so $\kappa(A_b)=b^2+2$ for every real $b>0$. If $A_b=\sum_j c_jz_jz_j^{\mathsf T}$ with $c_j>0$, $z_j\in\mathbb Z^2$
+and $\|z_j\|_\infty\le m$, then comparing the entries in positions $(1,2)$ and $(2,2)$ gives
+\[
+b=\sum_j c_j z_{j1}z_{j2}\ \le\ m\sum_j c_j|z_{j2}|\ \le\ m\sum_j c_j z_{j2}^2=2m,
+\]
+because $|t|\le t^2$ for every integer $t$. So for $b>2m$ the matrix $A_b$ needs width at least $m+1$, while
+$\kappa(A_b)=b^2+2$ tends to $4m^2+2$ as $b$ decreases to $2m$. The block-diagonal matrix $A_b\oplus I_{d-2}$ has the
+same condition number, and projecting a factorization of it onto the first two coordinates gives one of $A_b$ of no
+larger width, so the upper bound holds in every dimension $d\ge2$.
 The sequence $\kappa_d(m)$ is nonincreasing in $d$. Indeed, if $A$ is $d\times d$ and $\mu$ lies between its extreme
 eigenvalues, then $A\oplus\mu$ has the same condition number, and projecting the vectors of a factorization
 of $A\oplus\mu$ onto the first $d$ coordinates gives a factorization of $A$ of no larger width. Its exact value,
@@ -277,19 +287,26 @@ and whether it depends on $d$, are open. For $d=2$ and $m\le4$, numerical estima
 below) agree with $(m+\sqrt{m^2+1})^2$.
 
 \section*{Code and data availability}
-The source of this paper and two Python scripts are available at
+The source of this paper and four Python scripts are available at
 \begin{center}
 \url{https://github.com/yspennstate/integer-factorization-width-dimension-free}.
 \end{center}
-Both scripts use only the Python standard library, and their outputs are included.
+The first two scripts use only the Python standard library; the last two need NumPy and SciPy. Their outputs are
+included.
 \begin{itemize}
 \item \texttt{check\_planar\_selling\_width.py} computes, for random $2\times2$ positive-definite matrices, the least
-width of an integer factorization, using the decomposition attached to an obtuse superbase, which Selling's
-reduction produces \cite[Proposition~2.10 and Corollary~2.11]{Mirebeau2016}, and Mirebeau's minimality theorem
+width of an integer factorization, using the decomposition attached to an obtuse superbase
+\cite[Proposition~2.10 and Corollary~2.11]{Mirebeau2016}; such a superbase exists and is found by Selling's
+reduction \cite[Section~2, remark after Definition~2.7]{Mirebeau2016}. It also uses Mirebeau's minimality theorem
 \cite[Theorem~1.12]{Mirebeau2016}; it checks the result against Theorem~\ref{thm:main} and against Tropp's matrices $A_b$.
 \item \texttt{check\_planar\_worst\_orientation.py} estimates $\kappa_2(m)$ for $m=1,\dots,4$ by bisection over a
 finite set of orientations. The estimates agree to six digits with $(m+\sqrt{m^2+1})^2$, which lies between $4m^2+1$
 and $4m^2+2$.
+\item \texttt{check\_sections\_lemma.py} tests \eqref{eq:sections} on $3{,}000$ random symmetric matrices in dimensions
+two to six, computing the maximum over the cube exactly face by face, since it can be attained inside a face.
+\item \texttt{check\_cutoff\_lp.py} tests Corollary~\ref{cor:cutoff} for $m=1$ by linear programming: $95$ random
+matrices of condition number $5$ in dimensions six to eight are positive combinations of $zz^{\mathsf T}$ with
+$z\in\{-1,0,1\}^d$, and two matrices of condition number about $6.27$ are not.
 \end{itemize}
 For Math Brain and the Brain framework see \cite{MathBrainRepo,BrainFramework}.
 

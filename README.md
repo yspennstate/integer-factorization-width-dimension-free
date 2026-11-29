@@ -12,9 +12,13 @@ example of Tropp the constant 1/2 cannot be lowered. The proof writes A - lambda
 random vector in a cube, which a theorem of Ball and Prodromou on sections of the cube makes possible, and rounds that
 vector to the integers at random; the rounding error is diagonal and is absorbed by lambda_min(A) I.
 
-- `paper/main.tex`, `paper/main.pdf`: the paper (amsart, 7 pages).
+- `paper/main.tex`, `paper/main.pdf`: the paper (amsart, 8 pages).
 - `code/check_planar_selling_width.py`: for random 2 x 2 positive-definite matrices, computes the least width of an
   integer factorization from an obtuse superbase and checks it against the theorem and against Tropp's example.
 - `code/check_planar_worst_orientation.py`: estimates, for m = 1, ..., 4, the largest condition number at which every
   2 x 2 positive-definite matrix has an integer factorization of width m.
-- `code/*.txt`: the outputs of the two scripts (`python3 -I <script>`, standard library only).
+- `code/check_sections_lemma.py`: tests the inequality max over the cube of x^T H x >= tr H_+ on 3,000 random
+  symmetric matrices in dimensions 2 to 6 (NumPy).
+- `code/check_cutoff_lp.py`: tests the case kappa <= 5, entries in {-1, 0, 1}, by linear programming on 95 random
+  matrices in dimensions 6 to 8, with two negative controls (NumPy, SciPy).
+- `code/*.txt`: the outputs of the four scripts (`python3 -I <script>`; the first two use the standard library only).

@@ -1,0 +1,414 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\setlength{\emergencystretch}{2.5em}
+
+\begin{document}
+\raggedbottom
+
+\title[Integer factorization of a positive-definite matrix]{A dimension-free bound for the integer factorization
+of a positive-definite matrix}
+\author{Yitzchak Shmalo}
+\date{28 November 2026}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{15B36, 15A23, 52A40, 65N06}
+\keywords{positive-definite matrix, integer factorization, condition number, cube sections, randomized rounding}
+
+\begin{abstract}
+Tropp proved that every real positive-definite $d\times d$ matrix $A$ with condition number $\kappa$ is a positive
+linear combination of at most $d(d+1)/2$ matrices $zz^{\top}$ with integer vectors $z$ whose entries are at most
+$1+\tfrac12\sqrt{(d-1)\kappa}$ in absolute value. He believed the dependence on the dimension to be optimal. We
+prove that no dependence on the dimension is needed: entries of absolute value at most
+$\max\{1,\lceil\tfrac12\sqrt{\kappa-1}\,\rceil\}$ suffice in every dimension, and entries in $\{-1,0,1\}$ suffice when $\kappa\le5$. By an example of Tropp the
+constant $\tfrac12$ cannot be lowered. The proof writes $A-\lambda_{\min}(A)I$ as the second moment of a random
+vector in a cube, which a theorem of Ball and Prodromou on sections of the cube makes possible, and then rounds that
+vector to the integers at random; the rounding error is diagonal and is absorbed by $\lambda_{\min}(A)I$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Let $A$ be a real symmetric positive-definite $d\times d$ matrix with extreme eigenvalues
+$\lambda_{\min}(A)$ and $\lambda_{\max}(A)$ and condition number $\kappa(A)=\lambda_{\max}(A)/\lambda_{\min}(A)$. An
+\emph{integer factorization} of $A$ of width $m$ is a representation
+\begin{equation}\label{eq:rep}
+A=\sum_{j=1}^{r}c_j\,z_jz_j^{\top},\qquad c_j>0,\quad z_j\in\Z^d,\quad \|z_j\|_\infty\le m .
+\end{equation}
+Equivalently $A=L\Delta L^{\top}$ with $L$ an integer $d\times r$ matrix whose entries have modulus at most $m$ and
+$\Delta$ a positive diagonal matrix. Tropp \cite[Theorem~1.1]{Tropp} proved that every positive-definite $A$ has an
+integer factorization with $r\le d(d+1)/2$ and
+\[
+m\le 1+\tfrac12\sqrt{(d-1)\,\kappa(A)} ,
+\]
+and showed by example that the dependence on $\kappa$ cannot be improved \cite[Section~4]{Tropp}. Concerning the
+dimension, the arXiv version of \cite{Tropp} says that the dependence is believed to be optimal as well, but that
+no example confirming it was found. The problem was brought to his attention by Barbour
+\cite[Acknowledgments]{Tropp}; see also \cite{BarbourLuczakXia,KuengTropp}.
+
+Decompositions of the form \eqref{eq:rep} are also the basic object behind monotone finite-difference schemes for
+anisotropic elliptic operators: a second-order term $\tr(A\,D^2u)$ is written as a positive combination of second
+differences along integer offsets $z_j$, and the largest offset is the width of the stencil. This goes back to
+Motzkin and Wasow \cite{MotzkinWasow}. Kocan \cite{Kocan} studied minimal grids for such schemes, with an appendix by
+Schmidt on integer approximation of orthogonal bases \cite{Schmidt}. In dimensions two and three Fehrenbach and
+Mirebeau \cite{FehrenbachMirebeau} build sparse nonnegative stencils by lattice basis reduction, and Bonnans, Bonnet and Mirebeau
+\cite{BBM} construct the decompositions from Voronoi's first reduction of positive quadratic forms.
+In the plane, call a nonzero $e\in\Z^2$ a strict Voronoi vector of a positive-definite $M$ when the points equidistant, in
+the norm $\|x\|_M=\sqrt{x^\top Mx}$, from $0$ and $e$ and no closer to any other lattice point form a segment and not a single point.
+Mirebeau \cite[Theorem~1.12]{Mirebeau2016} shows that the decomposition supported on the strict Voronoi
+vectors of $A^{-1}$ is minimal: the convex hull of its offsets lies in the convex hull of the offsets of every other
+decomposition, so its largest offset is the least width any factorization of $A$ can have. The same paper \cite[Corollary~3.5]{Mirebeau2016} shows
+that the Euclidean radius of this stencil, and hence its width, is at most $2\sqrt{\kappa(A)}$ when $\kappa(A)\ge16/\pi^2$ (there the bound is written in the
+anisotropy ratio $\sqrt{\kappa(A)}$).
+Bonnans, Bonnet and Mirebeau \cite[Theorem~4.3]{BBM} bound the Euclidean length of every offset by $C(d)\sqrt{\kappa(A)}$ in every dimension, with a constant
+$C(d)$ that comes from the perfect forms of dimension $d$ and is explicit only for $d\le 5$. Since
+$\|z\|_\infty\le\|z\|_2$, this also bounds the width, with the same growth in $\kappa$ and a constant depending on $d$.
+
+We prove that no dependence on the dimension is needed.
+
+\begin{theorem}\label{thm:main}
+Every real positive-definite $d\times d$ matrix $A$ has an integer factorization \eqref{eq:rep} with
+$r\le d(d+1)/2$ and
+\[
+\|z_j\|_\infty\le\max\Bigl\{1,\ \Bigl\lceil\tfrac12\sqrt{\kappa(A)-1}\,\Bigr\rceil\Bigr\}\qquad(1\le j\le r).
+\]
+\end{theorem}
+
+Theorem~\ref{thm:main} is proved in Section~\ref{sec:proof}. In words: the integers needed grow like half the square
+root of the condition number, whatever the size of the matrix. Since $\lceil\frac12\sqrt{\kappa-1}\rceil\le m$ exactly when $\kappa\le4m^2+1$, the theorem can be read as
+follows.
+
+\begin{corollary}\label{cor:cutoff}
+Let $m\ge1$ be an integer. Every positive-definite matrix of condition number at most $4m^2+1$, in any dimension, is a
+positive linear combination of matrices $zz^{\top}$ with $z\in\{-m,\dots,m\}^d$. In particular every positive-definite
+matrix with $\kappa\le5$ is a positive combination of $zz^\top$ with $z\in\{-1,0,1\}^d$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary~\ref{cor:cutoff}]
+If $\kappa\le4m^2+1$ then $\frac12\sqrt{\kappa-1}\le m$, so $\max\{1,\lceil\frac12\sqrt{\kappa-1}\,\rceil\}\le m$
+because $m$ is an integer at least $1$, and Theorem~\ref{thm:main} gives a factorization of width at most $m$. The
+case $m=1$ is the condition $\kappa\le5$.
+\end{proof}
+
+The constant $\frac12$ is best possible. For $b\ge1$ Tropp \cite[Section~4]{Tropp} considers
+\[
+A_b=\begin{pmatrix} b^2+1 & b\\ b & 2\end{pmatrix},\qquad \kappa(A_b)=b^2+2,
+\]
+and shows that every integer factorization of $A_b$ has width at least $\frac b2=\frac12\sqrt{\kappa(A_b)-2}$. Hence
+no bound of the form $c\sqrt{\kappa}+O(1)$ with $c<\frac12$ holds, even for $d=2$, and Theorem~\ref{thm:main} is sharp
+up to an additive constant. Tropp \cite[Section~4]{Tropp} extends the example to every dimension with the
+block-diagonal matrix $A_b\oplus I_{d-2}$, whose diagonal blocks are $A_b$ and the identity of size $d-2$.
+
+Two ingredients remove the factor $\sqrt{d-1}$. The first is a theorem of Ball and Prodromou \cite[Theorem~4]{BallProdromou}
+on sections of the cube, which implies that every matrix $T$ with $0\preceq T\preceq I$ (that is, $T$ and $I-T$ are both positive
+semidefinite) is the second moment $\E XX^\top$, the expectation of $XX^\top$, of a random vector $X$ in $[-1,1]^d$ (Proposition~\ref{prop:cube}). The second is unbiased randomized
+rounding of $X$ to the integers. Its error falls on the diagonal only, and $\lambda_{\min}(A)I$ pays for it. Tropp's
+proof passes to the dual cones and applies randomized rounding, entry by entry, to orthonormal eigenvectors belonging to the
+smallest eigenvalues of a dual matrix \cite[Section~3]{Tropp}. Here the rounding is applied in the primal problem, to a
+single random vector.
+
+\begin{example}
+Take $d=3$ and
+\[
+A=\begin{pmatrix}3&1&1\\1&3&1\\1&1&3\end{pmatrix},\qquad \lambda_{\min}(A)=2,\quad \lambda_{\max}(A)=5,\quad
+\kappa(A)=\tfrac52 .
+\]
+Theorem~\ref{thm:main} promises width one, and indeed $A=2I+(1,1,1)^{\top}(1,1,1)=\sum_i2\,e_ie_i^\top+zz^\top$, where
+$e_1,e_2,e_3$ are the coordinate vectors and $z=(1,1,1)$. Tropp's bound allows width $\lfloor1+\frac12\sqrt{5}\rfloor=2$.
+\end{example}
+
+The proof is an existence argument. It gives no efficient algorithm for finding the factorization, and the number of
+candidate vectors $z$ grows exponentially with $d$. Section~\ref{sec:cube} gives the second-moment statement,
+Section~\ref{sec:proof} the proof of Theorem~\ref{thm:main}, and Section~\ref{sec:questions} two questions that remain; the
+symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Second moments on the cube}\label{sec:cube}
+
+Write $Q_d=[-1,1]^d$, and for a real symmetric matrix $H$ let $\tr H_+$ be the sum of its positive eigenvalues. We
+write $M\preceq M'$ when $M'-M$ is positive semidefinite.
+
+The next statement is Theorem~4 of Ball and Prodromou \cite{BallProdromou}, as published there.
+
+\begin{theorem}[Ball and Prodromou]\label{thm:bp}
+Let $u_1,\dots,u_n\in\R^k$ satisfy $\sum_{i=1}^{n}u_iu_i^{\top}=I_k$, and let $F$ be a positive semidefinite
+quadratic form on $\R^k$. There is a vector $w\in\R^k$ with $|\langle w,u_i\rangle|\le1$ for $i=1,\dots,n$ and
+$w^{\top}Fw\ge\tr F$.
+\end{theorem}
+
+Their proof maximises, over the sections of the polytope $\{w:|\langle w,u_i\rangle|\le1\}$ by the spans of the
+first few vectors of an eigenbasis of $F$, a sequence of convex quadratic forms whose coefficients are differences of eigenvalues
+of $F$, and uses that a vertex of a section lies on at least as many of the bounding hyperplanes as the section has
+dimensions. We use
+the theorem in the following form.
+
+\begin{lemma}\label{lem:sections}
+For every real symmetric $d\times d$ matrix $H$,
+\begin{equation}\label{eq:sections}
+\max_{x\in Q_d}x^{\top}Hx\ \ge\ \tr H_+ .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $h_1,\dots,h_k>0$ be the positive eigenvalues of $H$. If $k=0$ the point $x=0$ works. Otherwise let $U$ be the
+$d\times k$ matrix whose columns are orthonormal eigenvectors for $h_1,\dots,h_k$, and put $u_i=U^{\top}e_i\in\R^k$,
+where $e_1,\dots,e_d$ are the coordinate vectors. Then $\sum_iu_iu_i^{\top}=U^{\top}U=I_k$. Apply
+Theorem~\ref{thm:bp} with $n=d$ and $F=\operatorname{diag}(h_1,\dots,h_k)$, and set $x=Uw$. The coordinates of $x$
+are $x_i=\langle e_i,Uw\rangle=\langle u_i,w\rangle$, so $x\in Q_d$, and
+$x^{\top}Hx=w^{\top}U^{\top}HUw=w^{\top}Fw\ge\tr F=\tr H_+$.
+\end{proof}
+
+When $H$ is the orthogonal projection onto a subspace $E$ of dimension $k$, the point $x=Uw$ built in the proof lies
+in $E$, because the columns of $U$ span $E$, and $|x|^2=x^\top Hx\ge k$. So the section $E\cap Q_d$ contains a point
+of Euclidean norm at least $\sqrt k$.
+
+\begin{proposition}\label{prop:cube}
+Let $T$ be a real symmetric $d\times d$ matrix with $0\preceq T\preceq I$. Then
+$T=\sum_{j=1}^{N}p_jx_jx_j^{\top}$ for some $N\le d(d+1)/2+1$, points $x_j\in Q_d$ and weights $p_j\ge0$
+with $\sum_jp_j=1$. In other words, $T=\E XX^{\top}$ for a random vector $X$ taking finitely many values in
+$Q_d$.
+\end{proposition}
+
+\begin{proof}
+The argument is the separation argument that Ball and Prodromou use to deduce their Theorem~1 from Theorem~4
+\cite[Section~3]{BallProdromou}. Let $K$ be the convex hull of $\{xx^{\top}:x\in Q_d\}$, a compact convex subset of
+the space $\Sym_d$ of symmetric $d\times d$ matrices, with the inner product $\langle H,T\rangle=\tr(HT)$. Suppose
+$T\notin K$. Then there is a symmetric $H$ with
+\[
+\tr(HT)>\max_{Y\in K}\tr(HY)=\max_{x\in Q_d}x^{\top}Hx\ \ge\ \tr H_+ ,
+\]
+the last step by \eqref{eq:sections}. In an orthonormal eigenbasis of $H$, with eigenvalues $h_1,\dots,h_d$, the
+diagonal entries $T_{ii}$ of $T$ lie in $[0,1]$ because $0\preceq T\preceq I$. Hence
+$\tr(HT)=\sum_ih_iT_{ii}\le\sum_{h_i>0}h_i=\tr H_+$, a contradiction. So $T\in K$. Since $\Sym_d$ has dimension
+$d(d+1)/2$, Carath\'eodory's theorem writes $T$ as a convex combination of at most $d(d+1)/2+1$ matrices
+$xx^{\top}$ with $x\in Q_d$.
+\end{proof}
+
+\begin{remark}
+The converse of Proposition~\ref{prop:cube} is false: for $x=(1,1)$ the matrix $xx^{\top}$ has eigenvalue $2$. Only
+the inclusion of $\{T:0\preceq T\preceq I\}$ in $K$ is used below.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+The factorization is built in three steps: a random vector in a scaled cube whose second moment is
+$A-\lambda_{\min}(A)I$, an unbiased rounding of that vector to the integers, and a diagonal correction that
+absorbs the rounding error.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $a=\lambda_{\min}(A)>0$ and $g=\lambda_{\max}(A)-a\ge0$, so that $g/a=\kappa(A)-1$. If $g=0$ then
+$A=\sum_i a\,e_ie_i^{\top}$ with the coordinate vectors $e_i$, of width one. Assume $g>0$.
+
+\emph{A random vector with second moment $A-aI$.} The matrix $T=(A-aI)/g$ satisfies $0\preceq T\preceq I$. By
+Proposition~\ref{prop:cube}, $T=\sum_jp_jx_jx_j^{\top}$ with $x_j\in Q_d$ and probability weights $p_j$.
+Let $X$ be the random vector equal to $\sqrt g\,x_j$ with probability $p_j$. Then
+\[
+\E XX^{\top}=A-aI,\qquad |X_i|\le\sqrt g\quad(1\le i\le d).
+\]
+
+\emph{Randomized rounding.} Put $s=2\sqrt a$. Conditionally on $X$, let $Z_1,\dots,Z_d$ be independent, with
+$Z_i\in\{\lfloor X_i/s\rfloor,\lceil X_i/s\rceil\}$ and $\E[Z_i\mid X]=X_i/s$. If $t_i$ is the fractional part of
+$X_i/s$, then $\operatorname{Var}(Z_i\mid X)=t_i(1-t_i)\le\frac14$. Conditional independence gives, for $i\ne l$,
+$\E[Z_iZ_l\mid X]=X_iX_l/s^2$, while $\E[Z_i^2\mid X]=X_i^2/s^2+t_i(1-t_i)$. Taking expectations,
+\[
+s^2\,\E ZZ^{\top}=A-aI+D,
+\]
+where $D$ is diagonal with entries $D_{ii}=s^2\,\E[t_i(1-t_i)]\in[0,s^2/4]=[0,a]$.
+
+\emph{Completing the diagonal.} Consequently
+\[
+A=s^2\,\E ZZ^{\top}+(aI-D)=\sum_{z}s^2\,\Pr(Z=z)\,zz^{\top}+\sum_{i=1}^{d}(a-D_{ii})\,e_ie_i^{\top},
+\]
+a finite combination with nonnegative coefficients; we drop the terms with zero coefficient and the vector $z=0$.
+Every value $z$ of $Z$ satisfies
+\[
+|z_i|\le\Bigl\lceil\frac{|X_i|}{s}\Bigr\rceil\le\Bigl\lceil\frac{\sqrt g}{2\sqrt a}\Bigr\rceil
+=\Bigl\lceil\tfrac12\sqrt{\kappa(A)-1}\Bigr\rceil ,
+\]
+and the vectors $e_i$ have width one. This gives a representation \eqref{eq:rep} of the stated width.
+
+\emph{Number of terms.} The matrices $zz^\top$ lie in $\Sym_d$, of dimension $d(d+1)/2$. If a positive combination
+uses more than $d(d+1)/2$ of them, they are linearly dependent; choosing a dependence with a positive coefficient and
+subtracting the largest multiple of it that keeps all coefficients nonnegative removes at least one term without
+introducing new vectors. Repeating this (Carath\'eodory's theorem for cones) leaves at most $d(d+1)/2$ terms.
+\end{proof}
+
+\begin{remark}
+If $A$ has rational entries, the weights can be taken rational: the cone generated by the finitely many integer
+matrices $zz^\top$ that occur is rational, and a representation with linearly independent generators is the unique
+solution of a rational linear system.
+\end{remark}
+
+\begin{remark}
+For $\kappa(A)\le5$ the theorem gives width one. Tropp's bound allows width $\lfloor1+\frac12\sqrt{5(d-1)}\rfloor$, which is $2$ for
+$2\le d\le4$ and grows like $\sqrt d$. For his matrices $A_b$, Theorem~\ref{thm:main} gives width $\lceil\frac12\sqrt{b^2+1}\rceil$ against
+the lower bound $\frac b2$.
+\end{remark}
+
+\section{Questions}\label{sec:questions}
+
+For an integer $m\ge1$ and dimension $d$ let $\kappa_d(m)$ be the supremum of the $\kappa$ such that every
+$d\times d$ positive-definite matrix of condition number at most $\kappa$ has an integer factorization of width $m$.
+Corollary~\ref{cor:cutoff} and Tropp's example give
+\[
+4m^2+1\ \le\ \kappa_d(m)\ \le\ 4m^2+2\qquad(d\ge2).
+\]
+The sequence $\kappa_d(m)$ is nonincreasing in $d$. Indeed, if $A$ is $d\times d$ and $\mu$ lies between its extreme
+eigenvalues, then $A\oplus\mu$ has the same condition number, and projecting the vectors of a factorization
+of $A\oplus\mu$ onto the first $d$ coordinates gives a factorization of $A$ of no larger width. Its exact value,
+and whether it depends on $d$, are open. For $d=2$ and $m\le4$, numerical estimates (see the code and data section
+below) agree with $(m+\sqrt{m^2+1})^2$.
+
+\section*{Code and data availability}
+The source of this paper and two Python scripts are available at
+\begin{center}
+\url{https://github.com/yspennstate/integer-factorization-width-dimension-free}.
+\end{center}
+Both scripts use only the Python standard library, and their outputs are included.
+\begin{itemize}
+\item \texttt{check\_planar\_selling\_width.py} computes, for random $2\times2$ positive-definite matrices, the least
+width of an integer factorization, using the decomposition attached to an obtuse superbase, which Selling's
+reduction produces \cite[Proposition~2.10 and Corollary~2.11]{Mirebeau2016}, and Mirebeau's minimality theorem
+\cite[Theorem~1.12]{Mirebeau2016}; it checks the result against Theorem~\ref{thm:main} and against Tropp's matrices $A_b$.
+\item \texttt{check\_planar\_worst\_orientation.py} estimates $\kappa_2(m)$ for $m=1,\dots,4$ by bisection over a
+finite set of orientations. The estimates agree to six digits with $(m+\sqrt{m^2+1})^2$, which lies between $4m^2+1$
+and $4m^2+2$.
+\end{itemize}
+For Math Brain and the Brain framework see \cite{MathBrainRepo,BrainFramework}.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI
+agents, Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside
+the Brain framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs,
+failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's
+work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain
+repository~\cite{MathBrainRepo} and the Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), and by the Israel Science Foundation (ISF Grant
+4101/25).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+In November 2026 a Codex agent (OpenAI) proposed Theorem~\ref{thm:main} and its proof. Claude Opus~5.5
+(Anthropic), working in Claude Code, checked the proof, tested \eqref{eq:sections} on 3{,}000 random matrices in
+dimensions two to six and Corollary~\ref{cor:cutoff} for $m=1$ on 95 random matrices in dimensions six to eight, and
+wrote the paper. The author directed the work and is responsible for its content and dissemination.
+
+The problem, the best previous bound and the example showing that the constant cannot be lowered are due to Tropp
+\cite{Tropp}. Lemma~\ref{lem:sections} is a reformulation of Theorem~4 of Ball and Prodromou \cite{BallProdromou}, and
+Proposition~\ref{prop:cube} follows from it by their separation argument.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\noindent\begin{tabular}{@{}p{0.2\textwidth}p{0.58\textwidth}p{0.16\textwidth}@{}}
+\toprule
+Symbol & Meaning & Where defined\\
+\midrule
+$A$, $d$ & a real symmetric positive-definite matrix; its size & Section~\ref{sec:intro}\\
+$\lambda_{\min}$, $\lambda_{\max}$, $\kappa$ & extreme eigenvalues of $A$; $\kappa=\lambda_{\max}/\lambda_{\min}$ & Section~\ref{sec:intro}\\
+$z_j$, $c_j$, $r$ & integer vectors, positive weights and number of terms in \eqref{eq:rep} & \eqref{eq:rep}\\
+$m$ & width: a bound on $\|z_j\|_\infty$ & \eqref{eq:rep}\\
+$L$, $\Delta$ & integer $d\times r$ matrix and positive diagonal matrix with $A=L\Delta L^\top$ & Section~\ref{sec:intro}\\
+$A_b$ & Tropp's $2\times2$ example, $\kappa(A_b)=b^2+2$ & Section~\ref{sec:intro}\\
+$\|x\|_M$ & the norm $\sqrt{x^\top Mx}$ of a positive-definite $M$, used for strict Voronoi vectors in the plane & Section~\ref{sec:intro}\\
+$Q_d$ & the cube $[-1,1]^d$ & Section~\ref{sec:cube}\\
+$\tr H_+$ & sum of the positive eigenvalues of a symmetric $H$ & Section~\ref{sec:cube}\\
+$\preceq$ & $M\preceq M'$ when $M'-M$ is positive semidefinite & Section~\ref{sec:intro}\\
+$\E$ & expectation & Section~\ref{sec:intro}\\
+$h_i$, $k$ & eigenvalues of $H$; the number of positive ones & Lemma~\ref{lem:sections}\\
+$U$, $u_i$, $e_i$ & orthonormal eigenvectors of $H$ for $h_1,\dots,h_k$ as columns; $u_i=U^\top e_i$; coordinate vectors & Lemma~\ref{lem:sections}\\
+$E$ & a subspace of $\R^d$ of dimension $k$, when $H$ is the orthogonal projection onto it & Lemma~\ref{lem:sections}\\
+$w$, $F$ & the point and the form in Theorem~\ref{thm:bp} & Theorem~\ref{thm:bp}\\
+$T$ & a symmetric matrix with $0\preceq T\preceq I$ & Proposition~\ref{prop:cube}\\
+$x_j$, $p_j$, $N$ & points of $Q_d$, probability weights, their number & Proposition~\ref{prop:cube}\\
+$A_b\oplus I_{d-2}$ & block-diagonal matrix with blocks $A_b$ and $I_{d-2}$ & Section~\ref{sec:intro}\\
+$K$, $\Sym_d$ & convex hull of $\{xx^\top:x\in Q_d\}$; symmetric $d\times d$ matrices & Proposition~\ref{prop:cube}\\
+$a$, $g$ & $\lambda_{\min}(A)$; $\lambda_{\max}(A)-\lambda_{\min}(A)$ & Section~\ref{sec:proof}\\
+$X$, $Z$, $s$ & cube-valued random vector; its rounding; the scale $2\sqrt a$ & Section~\ref{sec:proof}\\
+$t_i$, $D$ & fractional part of $X_i/s$; diagonal rounding error & Section~\ref{sec:proof}\\
+$\mu$ & a number between the extreme eigenvalues of $A$ & Section~\ref{sec:questions}\\
+$\kappa_d(m)$ & largest condition number covered by width $m$ in dimension $d$ & Section~\ref{sec:questions}\\
+\bottomrule
+\end{tabular}
+
+\begin{thebibliography}{10}
+
+\bibitem{BallProdromou}
+K.~M.~Ball and M.~Prodromou, A sharp combinatorial version of Vaaler's theorem, \emph{Bull. London Math. Soc.}
+\textbf{41} (2009), 853--858, \url{https://doi.org/10.1112/blms/bdp062}; preprint version at
+\url{https://warwick.ac.uk/fac/sci/maths/people/staff/keith_ball/vaalm2.pdf}.
+
+\bibitem{BarbourLuczakXia}
+A.~D.~Barbour, M.~J.~Luczak and A.~Xia, Multivariate approximation in total variation, I: equilibrium distributions
+of Markov jump processes, \emph{Ann. Probab.} \textbf{46} (2018), 1351--1404, \url{https://doi.org/10.1214/17-AOP1204}.
+
+\bibitem{BBM}
+J.~F.~Bonnans, G.~Bonnet and J.-M.~Mirebeau, Monotone discretization of anisotropic differential operators using
+Voronoi's first reduction, \emph{Constr. Approx.} \textbf{61} (2025), 285--345,
+\url{https://doi.org/10.1007/s00365-023-09672-y}.
+
+\bibitem{FehrenbachMirebeau}
+J.~Fehrenbach and J.-M.~Mirebeau, Sparse non-negative stencils for anisotropic diffusion, \emph{J. Math. Imaging
+Vision} \textbf{49} (2014), 123--147, \url{https://doi.org/10.1007/s10851-013-0446-3}.
+
+\bibitem{Kocan}
+M.~Kocan, Approximation of viscosity solutions of elliptic partial differential equations on minimal grids,
+\emph{Numer. Math.} \textbf{72} (1995), 73--92, \url{https://doi.org/10.1007/s002110050160}.
+
+\bibitem{KuengTropp}
+R.~Kueng and J.~A.~Tropp, Binary component decomposition. Part I: the positive-semidefinite case, \emph{SIAM J. Math.
+Data Sci.} \textbf{3} (2021), 544--572, \url{https://doi.org/10.1137/19M1278612}.
+
+\bibitem{Mirebeau2016}
+J.-M.~Mirebeau, Minimal stencils for discretizations of anisotropic PDEs preserving causality or the maximum principle,
+\emph{SIAM J. Numer. Anal.} \textbf{54} (2016), 1582--1611, \url{https://doi.org/10.1137/16M1064854}.
+
+\bibitem{MotzkinWasow}
+T.~S.~Motzkin and W.~Wasow, On the approximation of linear elliptic differential equations by difference equations
+with positive coefficients, \emph{J. Math. Phys.} \textbf{31} (1952), 253--259,
+\url{https://doi.org/10.1002/sapm1952311253}.
+
+\bibitem{Schmidt}
+W.~M.~Schmidt, Approximation to orthogonal bases in $\R^n$ by orthogonal bases with integer coordinates, appendix to
+\cite{Kocan}, \emph{Numer. Math.} \textbf{72} (1995), 117--122, \url{https://doi.org/10.1007/s002110050162}.
+
+\bibitem{Tropp}
+J.~A.~Tropp, Integer factorization of a positive-definite matrix, \emph{SIAM J. Discrete Math.} \textbf{29} (2015),
+1783--1791, \url{https://doi.org/10.1137/15M1024718}; \href{https://arxiv.org/abs/1506.00340}{arXiv:1506.00340}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,27 @@
+random matrices 200000 worst relative reconstruction error 3.01e-13
+violations of W <= max(1, ceil(sqrt(kappa-1)/2)): 0
+Tropp A_b b=1 kappa=3.0000 W=1 b/2=0.5 bound=1
+Tropp A_b b=2 kappa=6.0000 W=1 b/2=1.0 bound=2
+Tropp A_b b=3 kappa=11.0000 W=2 b/2=1.5 bound=2
+Tropp A_b b=4 kappa=18.0000 W=2 b/2=2.0 bound=3
+Tropp A_b b=5 kappa=27.0000 W=3 b/2=2.5 bound=3
+Tropp A_b b=6 kappa=38.0000 W=3 b/2=3.0 bound=4
+Tropp A_b b=7 kappa=51.0000 W=4 b/2=3.5 bound=4
+Tropp A_b b=8 kappa=66.0000 W=4 b/2=4.0 bound=5
+Tropp A_b b=9 kappa=83.0000 W=5 b/2=4.5 bound=5
+Tropp A_b b=10 kappa=102.0000 W=5 b/2=5.0 bound=6
+Tropp A_b b=11 kappa=123.0000 W=6 b/2=5.5 bound=6
+Tropp A_b b=12 kappa=146.0000 W=6 b/2=6.0 bound=7
+largest kappa seen with optimal width W (theorem: W = m allowed up to kappa = 4 m^2 + 1):
+  W=1 max kappa seen 1981.541   4W^2+1=5
+  W=2 max kappa seen 1989.425   4W^2+1=17
+  W=3 max kappa seen 1999.938   4W^2+1=37
+  W=4 max kappa seen 1996.453   4W^2+1=65
+  W=5 max kappa seen 1999.694   4W^2+1=101
+  W=6 max kappa seen 1999.641   4W^2+1=145
+  W=7 max kappa seen 1999.514   4W^2+1=197
+  W=8 max kappa seen 1998.264   4W^2+1=257
+  W=9 max kappa seen 1999.288   4W^2+1=325
+  W=10 max kappa seen 1994.681   4W^2+1=401
+  W=11 max kappa seen 1995.592   4W^2+1=485
+  W=12 max kappa seen 1997.497   4W^2+1=577

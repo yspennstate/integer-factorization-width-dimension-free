@@ -1,0 +1,4 @@
+m=1 threshold in (5.828427, 5.828427]  closed form (m+sqrt(m^2+1))^2 = 5.828427  theorem 4m^2+1 = 5
+m=2 threshold in (17.944272, 17.944272]  closed form (m+sqrt(m^2+1))^2 = 17.944272  theorem 4m^2+1 = 17
+m=3 threshold in (37.973666, 37.973667]  closed form (m+sqrt(m^2+1))^2 = 37.973666  theorem 4m^2+1 = 37
+m=4 threshold in (65.984849, 65.984850]  closed form (m+sqrt(m^2+1))^2 = 65.984845  theorem 4m^2+1 = 65
